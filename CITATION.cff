@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Total Mic AI: smart microphone for Linux and PipeWire"
+abstract: >-
+  AI noise suppression (DeepFilterNet), 4-microphone beamforming (SRP-PHAT mask + MVDR) and
+  speaker-verification voice isolation (WeSpeaker CAM++) as virtual PipeWire microphones for
+  Linux laptops.
+type: software
+authors:
+  - family-names: Villari
+    given-names: Francesco
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+repository-code: "https://github.com/cicciovillari/total-mic-ai"
+keywords:
+  - noise suppression
+  - noise cancellation
+  - DeepFilterNet
+  - beamforming
+  - microphone array
+  - speaker verification
+  - voice isolation
+  - PipeWire
+  - LADSPA
+  - Linux

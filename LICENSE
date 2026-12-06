@@ -1,0 +1,48 @@
+MIT License
+
+Copyright (c) 2026 Francesco Villari
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-party components
+
+The MIT license above covers the code in this repository only. The installer
+downloads the following components, which are NOT part of this repository and
+keep their own licenses:
+
+- DeepFilterNet LADSPA plugin, v0.5.6 (libdeep_filter_ladspa.so)
+  https://github.com/Rikorose/DeepFilterNet
+  Copyright (c) Hendrik Schröter. Dual-licensed MIT OR Apache-2.0.
+
+- WeSpeaker CAM++ speaker embedding model trained on VoxCeleb2
+  (voxceleb_CAM++.onnx), https://huggingface.co/Wespeaker/wespeaker-voxceleb-campplus
+  WeSpeaker toolkit: https://github.com/wenet-e2e/wespeaker. Apache-2.0.
+  CAM++: Wang et al., "CAM++: A Fast and Efficient Network for Speaker
+  Verification Using Context-Aware Masking", Interspeech 2023.
+
+- Impostor voice clips (optional, scripts/fetch-impostors.sh) from
+  Multilingual LibriSpeech (MLS), Italian test set, CC BY 4.0.
+  Pratap et al., "MLS: A Large-Scale Multilingual Dataset for Speech
+  Research", Interspeech 2020. https://www.openslr.org/94/
+  Source audio: LibriVox public-domain audiobooks.
+
+Runtime libraries installed with pip or from your distribution (onnxruntime,
+SciPy, NumPy, PyYAML, PyGObject, GTK, libadwaita, PipeWire, FFmpeg) are covered
+by their own licenses.

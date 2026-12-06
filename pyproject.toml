@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "total-mic-ai"
+version = "0.1.0"
+description = "AI noise cancelling, beamforming and 'only my voice' for Linux laptop microphones on PipeWire"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Francesco Villari" }]
+keywords = ["noise suppression", "DeepFilterNet", "beamforming", "microphone array",
+            "speaker verification", "PipeWire", "LADSPA", "Linux"]
+classifiers = [
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Capture/Recording",
+    "Environment :: X11 Applications :: GTK",
+]
+dependencies = ["numpy", "pyyaml", "scipy>=1.11", "onnxruntime>=1.20"]
+
+[project.optional-dependencies]
+# The calibration window needs GTK 4 + libadwaita; usually from the distribution (python3-gi).
+gui = ["PyGObject"]
+
+[project.scripts]
+mic-ai = "micai.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/cicciovillari/total-mic-ai"
+Issues = "https://github.com/cicciovillari/total-mic-ai/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+micai = ["default.yaml"]

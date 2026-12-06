@@ -1,0 +1,3 @@
+# Python packages installed in the venv (numpy, PyYAML and PyGObject come from the system).
+onnxruntime>=1.20
+scipy>=1.11

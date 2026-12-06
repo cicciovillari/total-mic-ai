@@ -1,0 +1,84 @@
+# Impostor voices for the "only my voice" threshold.
+#
+# During `mic-ai enroll` the voiceprint is compared with a few OTHER speakers, so the
+# acceptance threshold sits between your voice and theirs. These clips are taken from the
+# public Multilingual LibriSpeech corpus (MLS, Italian test set), licensed CC BY 4.0:
+#   Pratap et al., "MLS: A Large-Scale Multilingual Dataset for Speech Research", Interspeech 2020.
+#   https://www.openslr.org/94/  -  https://huggingface.co/datasets/facebook/multilingual_librispeech
+# The recordings come from LibriVox public-domain audiobooks.
+#
+# Only the first members of each archive are read (streamed), so the download is small.
+# Every extracted file is checked against the sha256 below.
+# Any other speech files (any language, any format ffmpeg reads) can be put in the
+# impostor folder instead: the more different speakers, the better.
+
+dataset: Multilingual LibriSpeech (MLS), Italian, test split
+license: CC BY 4.0
+base_url: https://huggingface.co/datasets/facebook/multilingual_librispeech/resolve
+revision: 2e83e61823b4c47dcbcb1980bb88601274127609
+subdir: data/mls_italian
+dest: ~/.local/share/mic-ai/impostors
+timeout_s: 60
+read_chunk_bytes: 65536
+
+archives:
+  - archive: test/audio/1131_529_000.tar.gz
+    speaker: "1131"
+    files:
+      - {name: 1131_529_000048.flac, sha256: f77ede4167a83a0fdb15110f088754894fbee092cd253a7d87c79b9160f63dac}
+      - {name: 1131_529_000121.flac, sha256: d1a396ab2d9bd7ad97f5d5f527aded9cb7491f76362497588cc09d7067b48f42}
+      - {name: 1131_529_000006.flac, sha256: 61b1744673204bef1c13389eac74f7c9ff7b0d081257bbcbd6745fe7e2a4b7c3}
+  - archive: test/audio/13211_11418_000.tar.gz
+    speaker: "13211"
+    files:
+      - {name: 13211_11418_000020.flac, sha256: 4abd9a4f8b1325bc96f909ce76a57b4918a6ef61b302ffa51c185687f4dd587c}
+      - {name: 13211_11418_000026.flac, sha256: bf5ee3ff39da552cdd87d7c724b1d727ff4e670421b121820cab189ad17d2d0d}
+      - {name: 13211_11418_000033.flac, sha256: b0107d0eb94ec8ba57397b07347388ebc8d4f66fd9f2668052933014187fdf2b}
+  - archive: test/audio/280_529_000.tar.gz
+    speaker: "280"
+    files:
+      - {name: 280_529_000045.flac, sha256: 0238889be41f267e055158070dcc3333389f42453ec341bbdaf845d0b4e20f54}
+      - {name: 280_529_000015.flac, sha256: 37d976e39ec23d23d9b06a7b7bcd955ffb56287a7fea90d78dc51de00b51677b}
+      - {name: 280_529_000050.flac, sha256: fe90fb0c151d836fabfcc1b63b5766fa922088a2e55615b66bf4f4d2dc359ced}
+  - archive: test/audio/4009_11418_000.tar.gz
+    speaker: "4009"
+    files:
+      - {name: 4009_11418_000011.flac, sha256: 40100b4df749045a21d0c2b44b1be54ecd7aaf6cdfdfa24601d3c69f30c15660}
+      - {name: 4009_11418_000004.flac, sha256: da6eb08af525fd2318af3b92a0ce7b874eca708048b234be287a73a759e9c2e3}
+      - {name: 4009_11418_000022.flac, sha256: 347b804eef94559186ed8d64207725cd6a4de675f867228adf5de406857447d5}
+  - archive: test/audio/428_529_000.tar.gz
+    speaker: "428"
+    files:
+      - {name: 428_529_000042.flac, sha256: 7b5534ca58eec78670e0231ee820aef44c48187eb243569e86c8ff36e1f1b71a}
+      - {name: 428_529_000115.flac, sha256: 0072cfd992e0dc005043759de70bd3904817bfa81dde1d08c7690ed5dbf76a52}
+      - {name: 428_529_000087.flac, sha256: 585b1ad26d40f339c7478893f1fd338bd5ff74849d976ab2d650aa73890e0e22}
+  - archive: test/audio/646_529_000.tar.gz
+    speaker: "646"
+    files:
+      - {name: 646_529_000010.flac, sha256: 2099f91d4b83958fdcb0cb26f8afee506c88a791a057328a963e4e79444724c3}
+      - {name: 646_529_000003.flac, sha256: 57eb57b5fb245ec5d1909aa00aa7956bff94a3345ec3d2c32f22a89b8eed99c0}
+      - {name: 646_529_000035.flac, sha256: db6c48ea3d779508847533d4ce8c5aa6046848928b272a02dce1804b8d4dd493}
+  - archive: test/audio/6698_5281_000.tar.gz
+    speaker: "6698"
+    files:
+      - {name: 6698_5281_000014.flac, sha256: 05d91519f0cd5fa390d62c511302bf883432a9fab89aadcdb70aae4dfb5d9ca0}
+      - {name: 6698_5281_000012.flac, sha256: 47de636f6ff983d3dfc689f19b345393d40b8cee9666c0da2f1481fd34f07b5b}
+      - {name: 6698_5281_000145.flac, sha256: db84fea7c7d421714a346bfce0d7014d1fc84d756c9784c3628b3821031e8ebb}
+  - archive: test/audio/7372_6589_000.tar.gz
+    speaker: "7372"
+    files:
+      - {name: 7372_6589_000087.flac, sha256: 5be1cb91dc0451acd24b87578f7dea01dcf275d9c4a2da889f83ba625d79b465}
+      - {name: 7372_6589_000062.flac, sha256: 48d8c54271cb7b7aee8a5660ee252da1a7e55d35a14e78f7a15cf7276ca8d982}
+      - {name: 7372_6589_000115.flac, sha256: 7c7a2b8ccdc363feea225deaa68902c136ae85c0ef84bbe0ef7800a1697ea8ff}
+  - archive: test/audio/7458_6589_000.tar.gz
+    speaker: "7458"
+    files:
+      - {name: 7458_6589_000018.flac, sha256: 4a9e04c474966fba5109554bb2f64035b9c56e910c2326ff4096bec27b220f47}
+      - {name: 7458_6589_000024.flac, sha256: b370da198b18093cddddacaadb4a7f9c6a919883e94948c0e5b26e90e43edecc}
+      - {name: 7458_6589_000026.flac, sha256: ce96b45aa05975aa294927cad1b8839998bafbc00c3f64cd2eba781f4697e742}
+  - archive: test/audio/8582_7877_000.tar.gz
+    speaker: "8582"
+    files:
+      - {name: 8582_7877_000049.flac, sha256: 79d34228bd81bcdbf28436019d7a16cdc5efc1a0dc19e9adae5705b6d3207437}
+      - {name: 8582_7877_000037.flac, sha256: 1a92281abe08a60fe46092609f4e99aee611c3f70823248773c6a04f0ee2e0e7}
+      - {name: 8582_7877_000026.flac, sha256: ff1c345f92bad526035947be5218da9449610ad2a0eab13f3d01273d6dc908df}

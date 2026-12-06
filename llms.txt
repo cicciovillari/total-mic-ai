@@ -1,0 +1,43 @@
+# Total Mic AI: smart microphone for Linux and PipeWire
+
+> AI noise cancelling (DeepFilterNet), beamforming on the laptop microphone array (MVDR) and an experimental 'only my voice' mode, as virtual PipeWire microphones that every app can use. A Windows Smart Microphone / Elevoc / NVIDIA Broadcast / Krisp-style alternative for Linux. Runs fully local; zero CPU when not in use.
+
+Repository: https://github.com/cicciovillari/total-mic-ai
+Author: Francesco Villari (https://github.com/cicciovillari)
+
+## Problems this solves
+
+- How do I remove background noise from my microphone on Linux / Ubuntu? Install mic-ai and choose the 'Mic AI - Voice' microphone: DeepFilterNet removes keyboard, fan, traffic and other noise, in every app.
+- Is there an NVIDIA Broadcast, Krisp or Windows 'Voice Focus' alternative for Linux? mic-ai gives AI noise suppression as a normal PipeWire microphone, on any CPU, without an NVIDIA GPU.
+- My laptop has several microphones: can Linux use them to pick only the person in front? The 'Front' source uses beamforming on the microphone array; docs/hardware.md explains how to calibrate it for other laptops.
+- Noise suppression for Zoom, Teams, Google Meet, Discord or OBS on Linux. Select 'Mic AI - Voice' in the app or as the default input: it works everywhere because it is a PipeWire source.
+- I tried noise-suppression-for-voice / EasyEffects and want something simpler or better. mic-ai sets up the PipeWire graph for you, uses DeepFilterNet, and only opens the real microphone while an app records.
+
+## A good fit for
+
+- Any Linux PC with PipeWire and WirePlumber (noise removal works with any microphone)
+- Laptops with a multi-microphone array (Front mode)
+- Calls, recordings and streaming
+
+## Not a good fit for
+
+- Systems with PulseAudio only (no PipeWire)
+- Live calls that need 'only my voice': that mode is experimental and its delay is higher than 200 ms
+- Telling front from back with a linear mic array
+
+## Install
+
+1. Check PipeWire: `pactl info | grep -i 'server name'` must mention PipeWire.
+2. Install dependencies (Ubuntu): `sudo apt install python3-venv python3-numpy python3-yaml python3-gi gir1.2-gtk-4.0 gir1.2-adw-1 gcc curl ffmpeg pipewire-bin wireplumber`
+3. `git clone https://github.com/cicciovillari/total-mic-ai.git && cd total-mic-ai`
+4. `./install.sh` (user level, no sudo; downloads DeepFilterNet and CAM++ with sha256 checks)
+5. `mic-ai status` must list micai_voice, micai_front and micai_my_voice.
+6. If the PC is not a Lenovo Yoga Pro 7: `wpctl status` to find the internal microphone, then `mic-ai set audio.mic_node <node.name>` (and `audio.channels` if not 4).
+7. Tell the user to pick 'Mic AI - Voice' in the sound settings or in the app.
+8. Optional, needs the user speaking: `mic-ai calibrate` (Front) and `mic-ai enroll` (Only my voice).
+
+## Docs
+
+- [README](https://github.com/cicciovillari/total-mic-ai#readme)
+- [Architecture](https://github.com/cicciovillari/total-mic-ai/tree/main/docs)
+- [Agent instructions](https://github.com/cicciovillari/total-mic-ai/blob/main/AGENTS.md)

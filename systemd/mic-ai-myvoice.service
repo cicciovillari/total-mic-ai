@@ -1,0 +1,15 @@
+[Unit]
+Description=Mic AI - only my voice
+Documentation=https://github.com/cicciovillari/total-mic-ai
+After=mic-ai-chain.service
+BindsTo=mic-ai-chain.service
+
+[Service]
+# Idle until an application records from "Mic AI - Only my voice".
+ExecStart=%h/.local/bin/mic-ai myvoice
+Restart=on-failure
+RestartSec=3
+Nice=-5
+
+[Install]
+WantedBy=mic-ai-chain.service
